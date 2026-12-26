@@ -1,0 +1,18 @@
+---
+description: 会话开始先注入 AI-ShareMemory 共享记忆（全局偏好 + BLE 调试工具 项目约定）
+alwaysApply: true
+---
+
+# 共享记忆（只读注入）
+
+会话开始时，先执行以下命令并把输出作为本用户的长期记忆与工作约定（≤1500 字，遵循其中全部红线）：
+
+```bash
+python3 /Users/yunlong/Desktop/yunlong/workproject/yunze/AI-ShareMemory/tools/mem.py inject --project ble_debug_tools --limit 20 --chars 1500
+```
+
+规则：
+- 输出中标 `review_by` 的条目先口头确认是否仍有效再使用；
+- 标 `disputed` 的条目必须提示用户核实，不得直接采用；
+- 想沉淀新经验：用模板 `/Users/yunlong/Desktop/yunlong/workproject/yunze/AI-ShareMemory/shared-memory/templates/entry.md` 起草，经 `mem.py add` 进 inbox，由用户 `mem.py promote` 晋升后才生效；
+- 禁止把凭据/设备标识写入该库或本对话上下文。
